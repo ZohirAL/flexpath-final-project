@@ -26,7 +26,7 @@ public class RecipeDao {
     // Base query that joins the country with the category name
 
     private static final String SELECT_RECIPE_WITH_NAMES =
-           
+
             """
                     SELECT r.id,
                             r.title,
@@ -89,8 +89,7 @@ public class RecipeDao {
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
         jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql,
-                    java.sql.Statement.RETURN_GENERATED_KEYS);
+            PreparedStatement ps = connection.prepareStatement(sql, new String[] { "id" });
             ps.setObject(1, recipe.getCountryId(), Types.INTEGER);
             ps.setObject(2, recipe.getCategoryId(), Types.INTEGER);
             ps.setString(3, recipe.getTitle());
@@ -142,7 +141,6 @@ public class RecipeDao {
             ps.setString(5, recipe.getIngredients());
             ps.setString(6, recipe.getInstructions());
             ps.setObject(7, recipe.getPrepTime(), Types.INTEGER);
-            // ps.setString(8, recipe.getOwner());
             ps.setBoolean(8, Boolean.TRUE.equals(recipe.getIsPublic()));
             ps.setObject(9, recipe.getId(), Types.INTEGER);
             ps.setString(10, recipe.getOwner());
@@ -220,7 +218,7 @@ public class RecipeDao {
         Map<String, String> sortColumns = Map.of("title", "r.title",
                 "prepTime", "r.prep_time");
 
-        String sortColumn = sortColumns.getOrDefault(sortBy, "r.title");
+        String sortColumn = sortBy == null ? "r.title" : sortColumns.getOrDefault(sortBy, "r.title");
 
         // Validation sorting direction defaulting to ASC order.
 

@@ -18,7 +18,6 @@ import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
-
 @Repository
 public class CookbookDao {
 
@@ -41,7 +40,8 @@ public class CookbookDao {
         return jdbcTemplate.query(sql, this::mapToCookbook);
     }
 
-    // List all recipes in a cookbook the user can access: public recipes and user's own recipes.
+    // List all recipes in a cookbook the user can access: public recipes and user's
+    // own recipes.
 
     public List<Recipe> getCookbookRecipes(int cookbookId, String owner) {
         String sql = """
@@ -123,7 +123,7 @@ public class CookbookDao {
     }
 
     // Updating an existing cookbook if it belongs to the owner
-    
+
     public int updateCookbook(Cookbook cookbook) {
 
         String sql = """
@@ -173,11 +173,10 @@ public class CookbookDao {
 
     public int removeRecipeFromCookbook(int cookbookId, int recipeId, String owner) {
         String sql = """
-                DELETE cr FROM cookbook_recipes cr
-                JOIN cookbooks c ON c.id = cr.cookbook_id
-                WHERE cr.cookbook_id = ?
-                AND cr.recipe_id = ?
-                AND c.owner = ?
+                DELETE FROM cookbook_recipes
+                WHERE cookbook_id = ?
+                AND recipe_id = ?
+                AND cookbook_id IN (SELECT id FROM cookbooks WHERE owner = ?)
                 """;
         return jdbcTemplate.update(sql, cookbookId, recipeId, owner);
     }
@@ -244,7 +243,7 @@ public class CookbookDao {
         Map<String, String> sortColumns = Map.of("name", "name",
                 "id", "id");
 
-        String sortColumn = sortColumns.getOrDefault(sortBy, "name");
+        String sortColumn = sortBy == null ? "name" : sortColumns.getOrDefault(sortBy, "name");
 
         // Validate sorting direction defaulting to ASC order.
 
