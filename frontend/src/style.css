@@ -1,0 +1,670 @@
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #f4f6f8;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.login-card {
+    width: min(100%, 380px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px;
+    background: #fff;
+    border: 1px solid #e3e7eb;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgb(20 35 50 /8%);
+}
+
+.login-card h1 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 1.6em;
+}
+
+.login-subtitle {
+    margin: -4px 0 8px;
+    color: #687386;
+}
+
+.login-card label {
+    color: #374151;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.login-card input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd2da;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.login-card input:focus {
+    outline: 3px solid rgb(37 99 235 / 18%);
+    border-color: #2563eb;
+}
+
+.login-card button {
+    margin-top: 8px;
+    padding: 12px;
+    border: 0;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-card button:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.login-card button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.login-error {
+    margin: 4px 0 0;
+    color: #b42318;
+    font-size: 0.9rem;
+}
+
+.browse-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.browse-header {
+    margin-bottom: 28px;
+}
+
+.browse-header h1 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 2rem;
+}
+
+.browse-header p {
+    margin: 8px 0 0;
+    color: #687386;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.recipe-card {
+    overflow: hidden;
+    border: 1px solid #e3e7eb;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgb(20 35 50 / 5%);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgb(20 35 50 / 10%);
+}
+
+.recipe-link {
+    display: block;
+    min-height: 100px;
+    padding: 20px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.recipe-link h4 {
+    margin: 0 0 14px;
+    color: #1f2937;
+    font-size: 1.1rem;
+}
+
+.recipe-link span {
+    color: #2563eb;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.recipe-link:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: -3px;
+}
+
+.browse-empty {
+    color: #687386;
+}
+
+.browse-error {
+    margin: 24px;
+    color: #b42318;
+}
+
+.my-recipes-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.my-recipes-header {
+    margin-bottom: 28px;
+}
+
+.my-recipes-header h1 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 2rem;
+}
+
+.my-recipes-header p {
+    margin: 8px 0 0;
+    color: #687386;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 55px;
+    padding: 0;
+    list-style: none;
+}
+
+.recipe-list-item {
+    min-width: 0;
+}
+
+.recipe-card {
+    height: 100%;
+    box-sizing: border-box;
+    border: 1px solid #e3e7eb;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgb(20 35 50 / 5%);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgb(20 35 50 / 10%);
+}
+
+.recipe-card-link {
+    display: block;
+    height: auto;
+    box-sizing: border-box;
+    padding: 20px;
+    color: inherit;
+    text-decoration: none;
+    flex: 1;
+    
+}
+
+.recipe-card-link h2 {
+    margin: 0 0 14px;
+    color: #1f2937;
+    font-size: 1.1rem;
+}
+
+.recipe-card-link span {
+    color: #2563eb;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.recipe-card-link:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+.recipes-empty {
+    color: #687386;
+}
+
+.recipes-error {
+    margin: 24px;
+    color: #b42318;
+}
+
+.my-recipes-search {
+    margin: 20px;
+}
+
+.my-recipes-search input {
+    box-sizing: border-box;
+    width: min(100%, 420px);
+    padding: 11px 12px;
+    border: 1px solid #cbd2da;
+    border-radius: 7px;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+}
+
+.my-recipes-search input:focus {
+    outline: 3px solid rgb(37 99 235 / 18%);
+    border-color: #2563eb;
+}
+
+.my-recipes-search input::placeholder {
+    color: #687386;
+}
+
+.cookbook-detail {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.cookbook-detail > a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cookbook-detail > a:hover {
+    text-decoration: underline;
+}
+
+.cookbook-detail h1 {
+    margin: 24px 0 8px;
+    color: #1f2937;
+    font-size: 2rem;
+}
+
+.cookbook-detail > p {
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+.cookbook-detail .meta {
+    display: inline-block;
+    margin: 8px 0 28px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #526174;
+    font-size: 0.9rem;
+}
+
+.cookbook-detail h2 {
+    margin: 0 0 16px;
+    color: #1f2937;
+    font-size: 1.35rem;
+}
+
+.cookbook-status {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px;
+    color: #687386;
+}
+
+.cookbook-detail .error, 
+.error {
+    color: #b42318;
+}
+
+.recipe-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px 16px;
+}
+
+.recipe-actions button {
+    padding: 8px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    background: #fff;
+    color: #344054;
+    font: inherit;
+    cursor: pointer;
+}
+
+.recipe-actions button:hover {
+    border-color: #b42318;
+    color: #b42318;
+}
+
+.recipe-actions button:focus-visible {
+    outline: 3px solid rgb(37 99 235 / 25%);
+    outline-offset: 2px;
+}
+
+.recipe-options-label {
+    display: block;
+    margin: 1rem 0 0.4rem;
+    color: #374151;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.recipe-options-select {
+    width: 100%;
+    max-width: 28rem;
+    padding: 0.3rem 1.5rem 0.4rem 0.55rem ;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.6rem;
+    background-color: #fff;
+    color: #1f2937;
+    font: inherit;
+    cursor: pointer;
+}
+
+.recipe-options-select:focus {
+    border-color: #2563eb;
+    outline: 3px solid rgb(37 99 235 / 18%);
+}
+
+.recipe-options-select option {
+    padding: 0.5rem;
+}
+
+.recipe-option-button {
+    margin: 0.75rem 0 0 0.5rem;
+    padding: 0.7rem 1 rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background-color: #2563eb;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+.recipe-option-button:hover:not(:disabled) {
+    background-color: #1d4ed8;
+}
+
+.recipe-option-button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .recipe-options-select {
+        max-width: 100%;
+    }
+
+    .recipe-option-button {
+        display: block;
+        margin: 0.75rem 0 0;
+    }
+}
+
+.recipe-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.cookbook-recipes-heading {
+    margin-top: 13rem;
+}
+
+.cookbooks-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.cookbooks-header {
+    margin-bottom: 28px;
+}
+
+.cookbooks-header h1 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 2rem;
+}
+
+.cookbooks-header p {
+    margin: 8px 0 0;
+    color: #687386;
+}
+
+.cookbook-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.cookbook-card {
+    padding: 50px;
+    border: 1px solid #e3e7eb;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgb(20 35 50 / 5%);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+    
+}
+
+.cookbook-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgb(20 35 50 / 10%);
+}
+
+.cookbook-card-link {
+    color: #1f2937;
+    text-decoration: none;
+}
+
+.cookbook-card-link:hover {
+    color: #2563eb;
+}
+
+.cookbook-card-link h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.cookbook-description {
+    color: #526174;
+    line-height: 1.5;
+}
+
+.cookbook-card .meta {
+    margin: 16px 0 0;
+    color: #687386;
+    font-size: 0.9rem;
+}
+
+.cookbooks-status,
+.cookbooks-empty {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 24px;
+    color: #687386;
+}
+
+.cookbook-detail form {
+    display: grid;
+    gap: 16px;
+    max-width: 640px;
+    margin-top: 24px;
+}
+
+.cookbook-detail form label {
+    display: grid;
+    gap: 6px;
+    color: #374151;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.cookbook-detail form input,
+.cookbook-detail form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd2da;
+    border-radius: 7px;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+    font-weight: 400;
+}
+
+.cookbook-detail form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.cookbook-detail form input:focus,
+.cookbook-detail form textarea:focus {
+    outline: 3px solid rgb(37 99 235 / 18%);
+    border-color: #2563eb;
+}
+
+.cookbook-detail form button {
+    justify-self: start;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 7px;
+    background: #2563eb;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cookbook-detail form button:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.cookbook-detail form button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.app-navbar {
+    min-height: 64px;
+    padding: 8px max(24px, calc((100% -1100px) / 2));
+    border-bottom: 1px solid #e3e7eb;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(20 35 50 / 5%);
+}
+
+.app-navbar .app-navbar-brand,
+.app-navbar .nav-link {
+    color: #374151;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link:focus {
+    color: #2563eb;
+}
+
+.app-main {
+    min-height: calc(100vh - 64px);
+    background: #f4f6f8;
+}
+
+.app-nav-inner {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.app-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.app-nav-links a {
+    color: #374151;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+.app-nav-links a:hover {
+    color: #2563eb;
+}
+
+.logout-button {
+    margin-left: auto;
+    padding: 8px 14px;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    background: #fff;
+    color: #344054;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.logout-button:hover {
+    border-color: #b42318;
+    background: #fff5f4;
+    color: #b42318;
+}
+
+.logout-button:focus-visible {
+    outline: 3px solid rgb(37 99 235 / 25%);
+    outline-offset: 2px;
+}
+
+.recipe-form label.checkbox-label {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.recipe-form label.checkbox-label input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+    app-nav-links {
+        flex-wrap: wrap;
+        gap: 12px 18px;
+    }
+}
+
+.recipe-detail-list {
+    padding-left: 24px;
+    color: #4b5563;
+    line-height: 1.7;
+}
+
+.recipe-detail-list li + li {
+    margin-top: 6px;
+}
+
+@media (max-width: 600px) {
+    .cookbook-detail {
+        padding: 28px 18px;
+    }
+}
+

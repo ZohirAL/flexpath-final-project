@@ -1,12 +1,21 @@
-import { createContext, useContext, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  useEffect,
+} from "react";
 import { getToken, setToken, clearToken } from "./tokenStorage";
 import { authApi } from "../api/authApi";
 
 const AuthContext = createContext(null);
 
+// eslint-disable-next-line react/prop-types
 export function AuthProvider({ children }) {
   const [token, setTokenState] = useState(() => getToken());
-  const [username, setUsername] = useState(() => (getToken() ? localStorage.getItem("flexpath_username") : null));
+  const [username, setUsername] = useState(() =>
+    getToken() ? localStorage.getItem("flexpath_username") : null,
+  );
 
   async function login(username, password) {
     const data = await authApi.login(username, password);
@@ -20,12 +29,17 @@ export function AuthProvider({ children }) {
     return data;
   }
 
-  function logout() {
+  const logout = useCallback(() => {
     clearToken();
     localStorage.removeItem("flexpath_username");
     setTokenState(null);
     setUsername(null);
-  }
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("auth:expired", logout);
+    return () => window.removeEventListener("auth:expired", logout);
+  }, [logout]);
 
   return (
     <AuthContext.Provider

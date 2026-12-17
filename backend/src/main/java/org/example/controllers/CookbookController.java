@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
-@RequestMapping("/cookbooks")
+@RequestMapping("/api/cookbooks")
 public class CookbookController {
 
     private final CookbookDao cookbookDao;

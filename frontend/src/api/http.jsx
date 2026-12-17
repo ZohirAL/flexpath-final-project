@@ -5,7 +5,8 @@ import { getToken, clearToken } from "../auth/tokenStorage";
 export class ApiError extends Error {
   constructor(message, status) {
     super(message);
-    ((this.name = "ApiError"), (this.status = status));
+    this.name = "ApiError";
+    this.status = status;
   }
 }
 
@@ -22,6 +23,7 @@ export async function authFetch(url, options = {}) {
   // if the token is rejected then clear it.
   if (res.status === 401 && token) {
     clearToken();
+    window.dispatchEvent(new Event("auth:expired"));
   }
 
   if (!res.ok) {
@@ -31,6 +33,7 @@ export async function authFetch(url, options = {}) {
       if (data.error) {
         message = data.error;
       }
+      // eslint-disable-next-line no-empty
     } catch {}
     throw new ApiError(message, res.status);
   }

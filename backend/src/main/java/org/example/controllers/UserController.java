@@ -23,7 +23,7 @@ public class UserController {
      * The user data access object.
      */
     @Autowired
-    private UserDao userDao;
+    UserDao userDao;
 
     /**
      * Gets all users.

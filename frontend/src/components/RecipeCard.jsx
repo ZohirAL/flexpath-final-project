@@ -1,13 +1,20 @@
+import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 
-
-export default function RecipeCard({recipe}) {
+export default function RecipeCard({ recipe }) {
   return (
-    <div className="recipe-card">
-      <h4>
-        <Link to={`/recipes/${recipe.id}`}>{recipe.title}</Link>
-      </h4>
-      {/* {recipe.prep_time != null && <p>Prep Time: {recipe.prep_time} minutes</p>} */}
-    </div>
+    <article className="recipe-card">
+      <Link to={`/recipes/${recipe.id}`} className="recipe-card-link">
+        <h2>{recipe.title}</h2>
+        <span>View recipe </span>
+      </Link>
+    </article>
   );
 }
+
+RecipeCard.propTypes = {
+  recipe: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+    title: PropTypes.string.isRequired,
+  }).isRequired,
+};

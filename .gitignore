@@ -27,3 +27,6 @@ dist-ssr
 
 backend/.idea
 backend/target
+
+coverage/
+.idea/

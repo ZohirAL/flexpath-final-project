@@ -1,18 +1,25 @@
 import RecipeCard from "./RecipeCard";
+import PropTypes from "prop-types";
 
-export default function RecipeList({ recipes }) {
+export default function RecipeList({ recipes, renderActions }) {
   if (recipes.length === 0) {
-    return <p>No recipes found.</p>;
+    return <p className="recipes-empty">No recipes found.</p>;
   }
   return (
-    <ul>
+    <ul className="recipe-grid">
       {recipes.map((recipe) => (
-        <li key={recipe.id}>
+        <li className="recipe-list-item" key={recipe.id}>
           <RecipeCard recipe={recipe} />
+          {renderActions && (
+            <div className="recipe-actions">{renderActions(recipe)}</div>
+          )}
         </li>
       ))}
     </ul>
   );
 }
 
-
+RecipeList.propTypes = {
+  recipes: PropTypes.array.isRequired,
+  renderActions: PropTypes.func,
+};

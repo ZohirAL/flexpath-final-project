@@ -1,11 +1,10 @@
 // // Pointing the cookbook API to the authFetch helper which ads the token.
 
 import { authFetch } from "./http";
-const request = (path, options) => authFetch(`/cookbooks${path}`, options);
+const request = (path, options) => authFetch(`/api/cookbooks${path}`, options);
 
 const withBody = (method, body) => ({
   method,
-  headers: { "Content-Type": "application/json" },
   body: JSON.stringify(body),
 });
 const toQuery = (params) =>

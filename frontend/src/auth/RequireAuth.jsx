@@ -1,6 +1,7 @@
 import { Navigate, useLocation} from "react-router-dom";
 import { useAuth } from "./authContext";
 
+// eslint-disable-next-line react/prop-types
 export default function RequireAuth ({children}) {
     const {isAuthenticated} = useAuth();
     const location = useLocation();

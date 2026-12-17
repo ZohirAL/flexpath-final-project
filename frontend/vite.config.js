@@ -51,8 +51,8 @@ export default defineConfig({
   server: {
     proxy: {
       "/auth": { target: backend, changeOrigin: false, configure: logProxy },
-      "/recipes": { target: backend, changeOrigin: false, configure: logProxy },
-      "/cookbooks": { target: backend, changeOrigin: false, configure: logProxy }
+      "/api/recipes": { target: backend, changeOrigin: false, configure: logProxy },
+      "/api/cookbooks": { target: backend, changeOrigin: false, configure: logProxy }
     },
   },
 });

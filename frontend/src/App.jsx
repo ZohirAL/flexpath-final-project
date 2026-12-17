@@ -11,10 +11,13 @@ import RequireAuth from "./auth/requireAuth.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import BrowserPage from "./pages/BrowserPage.jsx";
 import RecipeDetail from "./pages/RecipeDetail.jsx";
-import MyRecipesPage from "./pages/MyrecipesPage.jsx";
+import MyRecipesPage from "./pages/MyRecipesPage.jsx";
 import MyCookbooksPage from "./pages/MyCookbooksPage.jsx";
 import CookbooksPage from "./pages/CookbooksPage.jsx";
 import CookbookDetailPage from "./pages/CookbookDetailPage.jsx";
+import RecipeForm from "./forms/RecipeForm.jsx";
+import CookbookForm from "./forms/CookbookForm.jsx";
+import "./style.css";
 
 function Nav() {
   const { isAuthenticated, logout } = useAuth();
@@ -29,21 +32,23 @@ function Nav() {
     navigate("/login", { replace: true });
   };
   return (
-    <div>
-      <Link to="/browse">Browser</Link>{" "}
-      {isAuthenticated ? (
-        <>
-          <Link to="/my-recipes">My recipes</Link>
-          {"   "}
-          <Link to="/cookbooks">Cookbooks</Link>
-          {"   "}
-          <Link to="my-cookbooks">My cookbooks</Link>
-          {"    "}
-
-          <button onClick={handleLogout}>Log out</button>
-        </>
-      ) : (
-        <Link to="/login">Log in</Link>
+    <div className="app-nav-inner">
+      <div className="app-nav-links">
+        <Link to="/browse">Browser</Link>{" "}
+        {isAuthenticated ? (
+          <>
+            <Link to="/my-recipes">My recipes</Link>
+            <Link to="/cookbooks">Cookbooks</Link>
+            <Link to="my-cookbooks">My cookbooks</Link>
+          </>
+        ) : (
+          <Link to="/login">Log in</Link>
+        )}
+      </div>
+      {isAuthenticated && (
+        <button className="logout-button" type="button" onClick={handleLogout}>
+          Log out
+        </button>
       )}
     </div>
   );
@@ -53,14 +58,12 @@ function App() {
   return (
     <BrowserRouter>
       <header>
-        <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-          <p className="navbar-brand ms-4 nav-link">You've got this!</p>
-
+        <nav className="navbar navbar-expand-lg sticky-top app-navbar">
           <Nav />
         </nav>
       </header>
       <hr />
-      <main>
+      <main className="app-main">
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route
@@ -111,7 +114,12 @@ function App() {
               </RequireAuth>
             }
           />
+          <Route path="/recipes/new" element={<RecipeForm />} />
+          <Route path="/recipes/:id/edit" element={<RecipeForm />} />
+          <Route path="/cookbooks/new" element={<CookbookForm />} />
+          <Route path="/cookbooks/:id/edit" element={<CookbookForm />} />
           <Route path="*" element={<Navigate to="/browse" replace />} />
+          
         </Routes>
       </main>
     </BrowserRouter>

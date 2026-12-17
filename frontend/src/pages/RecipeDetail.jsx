@@ -28,23 +28,26 @@ export default function RecipeDetail() {
   const steps = toLines(recipe.instructions);
 
   return (
-    <article>
-      <Link to="/browse">Back to recipes</Link>
+    <article className="cookbook-detail">
+      <nav className="recipe-links">
+        <Link to="/browse">Back to recipes</Link>
+        <Link to={`/recipes/${recipe.id}/edit`}>Edit recipe</Link>
+      </nav>
       <h1>{recipe.title}</h1>
       {recipe.description && <p>{recipe.description}</p>}
 
       <dl>
         <dt>Prep Time</dt>
-        <dd>{prepTime !== null ? `${prepTime} minutes` : "Not specified"}</dd>
+        <dd>{prepTime != null ? `${prepTime} minutes` : "Not specified"}</dd>
       </dl>
       <h2>Ingredients</h2>
-      <ul>
+      <ul className="recipe-detail-list">
         {ingredients.map((item, index) => (
           <li key={index}>{item}</li>
         ))}
       </ul>
       <h2>Instructions</h2>
-      <ol>
+      <ol className="recipe-detail-list">
         {steps.map((step, index) => (
           <li key={index}>{step}</li>
         ))}

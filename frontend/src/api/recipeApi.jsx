@@ -2,18 +2,10 @@
 
 import { authFetch } from "./http";
 
-// const parse = async (response) => {
-//   if (response.status === 204) {
-//     return null;
-//   }
-//   return response.json;
-// };
-
-const request = (path, options) => authFetch(`/recipes${path}`, options);
+const request = (path, options) => authFetch(`/api/recipes${path}`, options);
 
 const withBody = (method, body) => ({
   method,
-  headers: { "Content-Type": "application/json" },
   body: JSON.stringify(body),
 });
 const toQuery = (params) =>
